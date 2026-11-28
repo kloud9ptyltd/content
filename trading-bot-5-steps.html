@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Build a Trading Bot in 5 Steps · Cloud9</title>
+<meta name="description" content="The five steps to build an automated trading bot with Claude: free data, a backtester with costs, the index test, a second AI rebuilding it, and a paper deployment with Discord alerts, a ledger and a kill switch. Prompts to copy for each step.">
+<meta property="og:title" content="Build a trading bot from scratch. The 5 steps.">
+<meta property="og:description" content="Free data, an honest backtest, the index test, a second AI check, and a paper deployment with a kill switch. Prompts to copy for each step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cloud9-luxe.css">
+<style>
+main{max-width:1220px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 60px;width:100%}
+.topic{margin-top:64px;padding-top:40px;border-top:1px solid var(--gold-faint)}
+.topic:first-of-type{margin-top:48px}
+.tnum{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.topic h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0 0 16px;text-wrap:pretty}
+.tdesc{font-size:15.5px;font-weight:300;line-height:1.7;letter-spacing:.01em;color:var(--dim2);max-width:780px;margin:0 0 14px}
+.tdesc b{color:var(--ink);font-weight:500}
+.tdesc code{font:500 14px 'JetBrains Mono',monospace;color:var(--gold-hi)}
+.capt{margin-top:18px;font-size:12px;letter-spacing:.04em;color:var(--dim)}
+
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:30px}
+.map a{display:block;text-decoration:none;border:1px solid var(--gold-faint);background:rgba(200,162,78,.03);padding:18px 16px;min-width:0}
+.map a:hover{border-color:var(--gold)}
+.map a.key{border-color:var(--gold-dim);background:rgba(200,162,78,.08)}
+.map .k{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.map .t{font-family:'Playfair Display',serif;font-size:18px;color:var(--ink);line-height:1.2}
+.map .n{font-size:12px;color:var(--dim);margin-top:6px}
+
+.items{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:it}
+.items li{counter-increment:it;border:1px solid var(--gold-faint);background:rgba(200,162,78,.03);padding:16px 18px 16px 58px;position:relative;min-width:0}
+.items li::before{content:counter(it,decimal-leading-zero);position:absolute;left:18px;top:16px;font:500 12px 'JetBrains Mono',monospace;color:var(--bg);background:var(--gold);padding:3px 5px;line-height:1}
+.items li strong{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:4px}
+.items li p{margin:4px 0 0;font-size:13.5px;font-weight:300;line-height:1.6;color:var(--dim2)}
+.items li.star{border-color:var(--gold-dim);background:rgba(200,162,78,.07)}
+
+.code{position:relative;margin-top:24px;border:1px solid var(--gold-dim);background:#070605;max-width:900px}
+.code pre{margin:0;padding:22px 22px 20px;overflow-x:auto;font:400 13.5px/1.65 'JetBrains Mono',monospace;color:#d9cfbb;white-space:pre-wrap}
+.code .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px 10px 22px;border-bottom:1px solid var(--gold-faint);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.code button{flex:none;font:500 11px 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--bg);background:linear-gradient(135deg,var(--gold),var(--gold-hi));border:0;padding:8px 14px;cursor:pointer}
+
+.note{margin-top:22px;border-left:2px solid var(--gold);padding:12px 18px;background:rgba(200,162,78,.05);font-size:14px;font-weight:300;line-height:1.7;color:var(--dim2);max-width:780px}
+.note b{color:var(--ink);font-weight:500}
+
+.cmp{width:100%;max-width:900px;border-collapse:collapse;margin-top:26px;font-size:15px}
+.cmp th,.cmp td{padding:14px 12px;border-bottom:1px solid var(--gold-faint);text-align:left;font-weight:300;color:var(--dim2);vertical-align:top}
+.cmp th{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.cmp td b{color:var(--ink);font-weight:500}
+.cmp td.num{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--gold-hi);white-space:nowrap}
+.cmp tr.goal td{background:rgba(200,162,78,.07)}
+.tblwrap{overflow-x:auto}
+
+.ok{display:grid;gap:10px;margin-top:24px;max-width:780px}
+.ok div{display:flex;gap:14px;font-size:14.5px;font-weight:300;line-height:1.6;color:var(--dim2)}
+.ok div::before{content:'✓';color:var(--gold);flex:none}
+.ok.warn div::before{content:'!';font-weight:500}
+.ok b{color:var(--ink);font-weight:500}
+.sub2{font-family:'Playfair Display',serif;font-weight:500;font-size:21px;color:var(--ink);margin:36px 0 0}
+
+.ctaboard{margin:64px auto 0;max-width:760px;border:1px solid var(--gold-faint);background:rgba(200,162,78,.05);padding:44px 38px;text-align:center}
+.ctaboard .lbl{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+.ctaboard h2{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(24px,3vw,32px);margin:0 0 16px;color:var(--gold-hi)}
+.ctaboard p{font-size:14.5px;font-weight:300;line-height:1.7;color:var(--dim2);margin:0 auto 10px;max-width:560px}
+.ctaboard .actions{margin-top:24px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.ctaboard .btn-gold,.ctaboard .btn-line{display:inline-block;text-decoration:none}
+.disclaimer{flex-basis:100%;margin-top:14px;font-size:10.5px;letter-spacing:.04em;text-transform:none;color:#6b6255;line-height:1.6}
+@media (max-width:860px){
+  .map{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .items{grid-template-columns:1fr}
+  .cmp{font-size:14px}
+  .cmp th,.cmp td{padding:12px 8px}
+}
+</style>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d81a64cce134c9e9eba25f3776bc7e0"}'></script>
+</head>
+<body>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+<nav>
+  <div class=brand>
+    <img class=logo src="cloud9-logo-gold.png" alt="" onerror="this.style.display='none'">
+    <div class=wm>Cloud9 <b>Research</b></div>
+    <div class=tag><span class=hh>AI Build Desk</span></div>
+  </div>
+  <div class=right>
+    <a class=ig href="https://www.instagram.com/cloud9.markets/" target=_blank rel=noopener>@cloud9.markets ↗</a>
+  </div>
+</nav>
+
+<header class=hero>
+  <div class=eyebrow>Free step-by-step guide · From the reel</div>
+  <h1>Build a trading bot<br><span class=free>from scratch.</span></h1>
+  <p class=sub>The five steps from the reel, with a prompt to copy for each one and the checks to run before you move on. It starts with free data and ends with a bot trading <b style="color:var(--gold-hi);font-weight:500">fake money</b>, reporting to your Discord, with a kill switch. No real money is involved anywhere in this guide.</p>
+  <div class=map>
+    <a href="#data"><div class=k>01 · Data</div><div class=t>Get the prices</div><div class=n>27 years, free</div></a>
+    <a href="#backtest"><div class=k>02 · Backtester</div><div class=t>Test it honestly</div><div class=n>Costs + unseen years</div></a>
+    <a href="#index"><div class=k>03 · Strategy</div><div class=t>Find and test</div><div class=n>SSRN, then the index</div></a>
+    <a class=key href="#second"><div class=k>04 · Don't skip</div><div class=t>A second AI</div><div class=n>Rebuild from scratch</div></a>
+    <a href="#deploy"><div class=k>05 · Deploy</div><div class=t>Paper first</div><div class=n>Alerts, ledger, kill switch</div></a>
+  </div>
+</header>
+
+<main>
+  <section class=topic id=need>
+    <div class=tnum>Before you start</div>
+    <h2>What you need.</h2>
+    <ol class=items>
+      <li class=star><strong>Claude that can run code</strong><p>Claude Code is the easiest, because it runs on your own computer and can download data, write files and run the tests. That's the Code tab in the Claude desktop app, or the terminal version.</p></li>
+      <li><strong>A second AI</strong><p>ChatGPT or Gemini, for step four. The point is a different model that has never seen Claude's code.</p></li>
+      <li><strong>A paper trading account</strong><p>A broker account that trades fake money through an API. Alpaca is the one we used; its paper account starts with $100,000 of pretend cash. Check it's available where you live, or use your own broker's paper mode.</p></li>
+      <li><strong>A Discord server you own</strong><p>For the alerts. A private server with one channel is enough.</p></li>
+    </ol>
+    <div class=note><b>No strategy yet? That's step three.</b> You don't need an idea to start. Steps one and two build the data and the tester, and step three shows where to find strategies worth testing.</div>
+  </section>
+
+  <section class=topic id=data>
+    <div class=tnum>Step 01 · Data</div>
+    <h2>Get 27 years of daily prices, free.</h2>
+    <p class=tdesc>Use <b>SPY</b> for the S&amp;P 500 and <b>QQQ</b> for the Nasdaq 100. They're the funds a bot can actually buy, and Yahoo Finance has their daily prices back to the 1990s at no cost. QQQ only started trading in <b>March 1999</b>, so that's where a test of both begins.</p>
+    <div class=code>
+      <div class=hd><span>Prompt 1 · paste into Claude</span><button data-copy=p1>Copy</button></div>
+<pre id=p1>Download daily price history for SPY and QQQ from Yahoo Finance, from the earliest date available up to today. Use adjusted prices so dividends and splits are handled.
+
+Save one CSV per ticker with: date, open, high, low, close, adjusted close, volume.
+
+Then check the data and tell me: the first and last date, how many trading days there are, and any missing days, zero prices, or one-day moves bigger than 15%.</pre>
+    </div>
+    <p class=sub2>Why go back that far</p>
+    <p class=tdesc>The last ten years were mostly a rising market. A bot tested only on those years has never seen 2000 to 2002 or 2008. You want at least one long crash in the test, so you know what the bot does when the index halves.</p>
+    <div class=ok>
+      <div><span><b>Check the dates.</b> SPY and QQQ should both run from 1999 to this week with no gaps except weekends and market holidays.</span></div>
+      <div><span><b>Check adjusted prices are used.</b> Without them, every dividend looks like a small crash and your results come out wrong.</span></div>
+      <div><span><b>Spot-check three closes</b> against any chart you trust.</span></div>
+    </div>
+    <div class=note><b>Building an intraday bot?</b> Daily prices won't do, and Yahoo only gives about two months of 5-minute data. London Strategic Edge has a free plan with <b>10 years of 1-minute prices</b> for US stocks (we checked on 28 November 2026; older history is on their paid plan). Ten years is thin for a daily strategy, but it's the best free intraday history we've found. Our setup guide for it is <a href="free-trading-terminal.html"><b>here</b></a>.</div>
+  </section>
+
+  <section class=topic id=backtest>
+    <div class=tnum>Step 02 · Backtester</div>
+    <h2>Build a backtester that can't flatter you.</h2>
+    <p class=tdesc>A backtest replays your rules over old prices to see what would have happened. Most of them lie in the same three ways: they ignore costs, they peek at prices the bot couldn't have known yet, and they get tuned on the same years they're scored on. The prompt closes all three.</p>
+    <div class=code>
+      <div class=hd><span>Prompt 2 · paste into Claude</span><button data-copy=p2>Copy</button></div>
+<pre id=p2>Build a backtester in Python for the daily data you just saved. It must follow these rules:
+
+1. A signal may only use prices up to and including that day's close. No future data.
+2. State exactly when each trade fills (at that day's close, or at the next day's open) and let me switch between the two.
+3. Charge fees and slippage on every buy and every sell. Make the cost a setting, starting at 0.03% per side.
+4. Cash that isn't invested earns nothing unless I tell you otherwise.
+5. Hold back the last five years. Build and tune the strategy only on the years before that. Do not look at the held-back years until I ask.
+
+Make the strategy a separate, swappable piece, because I will test several. For any strategy I give you, report the yearly return (CAGR), max drawdown, number of trades, win rate, average trade, and the share of time it is in the market.
+
+Always run each one a second time with double the costs and show both results side by side.
+
+To prove it works, test it now on a simple example: buy when the 2-day RSI closes below 10 while the price is above its 200-day average, and sell when the RSI closes above 70.</pre>
+    </div>
+    <p class=sub2>What the settings mean</p>
+    <div class=tblwrap><table class=cmp>
+      <tr><th>Term</th><th>Plain version</th></tr>
+      <tr><td><b>Fees</b></td><td>What the broker and exchange charge you per trade.</td></tr>
+      <tr><td><b>Slippage</b></td><td>The gap between the price you expected and the price you actually got.</td></tr>
+      <tr><td><b>Max drawdown</b></td><td>The biggest drop from a high point to the low that followed. It's the worst stretch you would have had to sit through.</td></tr>
+      <tr><td><b>Held-back years</b></td><td>Years the strategy never saw while it was being built. They're the closest thing to a real future you can test on.</td></tr>
+    </table></div>
+    <div class=note><b>Why the double-cost run matters.</b> In our own test of a daily strategy on these two funds, the return was <b>9.6% a year at 0.03% per side</b> and <b>6.6% a year at 0.10% per side</b>. Same rules, same data. If doubling the costs wipes out your profit, the profit was never really there.</div>
+    <div class=ok>
+      <div><span><b>Switch the fill from close to next open.</b> If the result collapses, the strategy depends on a price you may not get in real life.</span></div>
+      <div><span><b>Ask Claude to prove there's no future data:</b> "Show me one trade, with the exact prices the signal used and the date each one was known."</span></div>
+    </div>
+  </section>
+
+  <section class=topic id=index>
+    <div class=tnum>Step 03 · Strategy</div>
+    <h2>Find strategies, then make them beat the index.</h2>
+    <p class=tdesc>This step has three parts: find ideas, test them on the older years, then check the strongest against the index on the years you held back.</p>
+
+    <p class=sub2>Where to find strategies</p>
+    <ol class=items>
+      <li class=star><strong>SSRN</strong><p>The open library where finance researchers post their papers, at ssrn.com. Search for the market you want plus a word like "momentum", "mean reversion" or "anomaly". SSRN blocks automated visitors, so download the PDF yourself and hand the file to Claude.</p></li>
+      <li><strong>Quantpedia</strong><p>A database of trading strategies taken from research papers, already written up as rules. It lists about 70 strategies as free, with the rest on paid plans (checked 29 November 2026).</p></li>
+      <li><strong>Your own idea, or Claude's</strong><p>You can also describe a rule yourself, or ask Claude to propose some. That's fine as long as every idea goes through the same test below.</p></li>
+    </ol>
+
+    <div class=code>
+      <div class=hd><span>Prompt 3A · paste into Claude, with the paper attached</span><button data-copy=p3a>Copy</button></div>
+<pre id=p3a>Attached is a research paper describing a trading strategy. Turn it into exact rules my backtester can run on SPY and QQQ daily data: when to buy, when to sell, and every setting. Tell me anything the paper leaves unclear and what you assumed.
+
+Then test it on the older years only, with costs. Do not touch the five held-back years.
+
+Report the yearly return, max drawdown, number of trades and win rate, and the same again with double the costs.</pre>
+    </div>
+    <p class=tdesc style="margin-top:20px">Repeat that for several ideas. Most will be weak, and that's normal. Keep only the few that stay profitable after costs, then run the comparison once.</p>
+
+    <p class=sub2>Then compare with just holding the index</p>
+    <p class=tdesc>Beating a coin flip isn't the bar. Your money could sit in an index fund with no bot at all, so that's what the strategy has to justify itself against, on <b>both</b> return and drawdown.</p>
+    <div class=code>
+      <div class=hd><span>Prompt 3B · paste into Claude</span><button data-copy=p3>Copy</button></div>
+<pre id=p3>Take the strongest strategies from the older years and run them, unchanged, on the five held-back years.
+
+Compare each with simply buying and holding the index over the same dates, using the same costs. Show one table for the older years and a separate table for the held-back years. In each, give the yearly return, max drawdown, worst calendar year, and time in the market for: the strategy, SPY buy and hold, and QQQ buy and hold.
+
+Tell me plainly whether each strategy matched the index on return and whether its drawdown was smaller. Do not change any strategy after looking at the held-back years.</pre>
+    </div>
+    <div class=note><b>The held-back years only work once.</b> If you look at them, change the rules and look again, they stop being unseen and the test means nothing. If a strategy fails there, drop it and keep looking.</div>
+    <p class=sub2>How to read the result</p>
+    <div class=tblwrap><table class=cmp>
+      <tr><th>What you see</th><th>What it means</th></tr>
+      <tr class=goal><td><b>Close to the index on return, much smaller drawdown</b></td><td>A real result. You're being paid about the same for a far calmer ride.</td></tr>
+      <tr><td><b>Beats the index on both</b></td><td>Be suspicious first. Recheck costs and future data before you believe it.</td></tr>
+      <tr><td><b>Well below the index on return</b></td><td>Not a strategy yet. An index fund does better with no work.</td></tr>
+      <tr><td><b>Great on the build years, poor on the held-back years</b></td><td>The rules were fitted to the past. Go back to step two with a simpler idea.</td></tr>
+    </table></div>
+    <p class=sub2>What an honest result looks like</p>
+    <p class=tdesc>This is from our own test of a set of published daily rules on SPY and QQQ, 1999 to 2026, with 0.03% costs per side:</p>
+    <div class=tblwrap><table class=cmp>
+      <tr><th></th><th>Yearly return</th><th>Max drawdown</th></tr>
+      <tr class=goal><td><b>The strategy</b></td><td class=num>9.6%</td><td class=num>-14.8%</td></tr>
+      <tr><td><b>Holding SPY and QQQ, half each</b></td><td class=num>9.6%</td><td class=num>-68.9%</td></tr>
+    </table></div>
+    <div class=note><b>The part most people leave out.</b> Since 2009 alone, holding the two funds returned <b>16.9% a year</b> and the same strategy, run with a little borrowing, returned <b>13.0%</b>. Whether a strategy "wins" depends on the years you pick, which is why you look at the whole history and the held-back years, never one good stretch.</div>
+  </section>
+
+  <section class=topic id=second>
+    <div class=tnum>Step 04 · The one people skip</div>
+    <h2>Have a second AI rebuild the test.</h2>
+    <p class=tdesc>One AI checking its own backtest will usually agree with itself. A different model, working only from a written description and its own data, has no way to repeat the same mistake. If both arrive at the same numbers, you can trust the backtest. If they don't, you've found a bug before it cost you anything.</p>
+    <div class=code>
+      <div class=hd><span>Prompt 4A · paste into Claude</span><button data-copy=p4a>Copy</button></div>
+<pre id=p4a>Write the strategy as a plain-English spec that another programmer could follow with no access to your code: every rule, every setting, how fills, costs and cash work, and every edge case.
+
+Also save a file with the strategy's position on each of the last 250 trading days, so a rebuild can be checked day by day.</pre>
+    </div>
+    <div class=code>
+      <div class=hd><span>Prompt 4B · paste into ChatGPT or Gemini, with the spec and the file attached</span><button data-copy=p4b>Copy</button></div>
+<pre id=p4b>Attached is a trading strategy spec. Build your own backtest of it from scratch in Python. You do not have the original code and should not ask for it.
+
+Get your own price data for the same tickers and dates, from a different source if you can.
+
+Report the yearly return, max drawdown, number of trades and win rate. Then compare your daily positions with the attached positions file and list every day where they differ.</pre>
+    </div>
+    <p class=sub2>If the two don't match</p>
+    <div class="ok warn">
+      <div><span><b>The trade counts differ.</b> Usually a rule was read two ways. The spec is unclear, so fix the spec and rerun both.</span></div>
+      <div><span><b>Trades match but returns differ.</b> Look at costs, the fill timing and what cash earns.</span></div>
+      <div><span><b>Positions are off by one day.</b> One of the two is using a price it couldn't have known yet. That's the bug this step exists to catch.</span></div>
+      <div><span><b>A handful of days differ.</b> Often the two data sources disagree by a cent on a day when the rule was right on its threshold. Check those days by hand.</span></div>
+    </div>
+    <div class=note><b>What a pass looks like.</b> When we rebuilt our own strategy independently, <b>all 5,000 checked signals matched</b>. On a second data source, 5 of 5,000 differed, and all five traced back to one day where a value sat exactly on its threshold. Don't trade anything until you can explain every difference like that.</div>
+  </section>
+
+  <section class=topic id=deploy>
+    <div class=tnum>Step 05 · Deploy</div>
+    <h2>Run it on paper, with eyes on it.</h2>
+    <p class=tdesc>The bot needs a computer that's always on. A small cloud server works, and so does any machine at home that never sleeps; ours runs on a home storage box. Connect it to your broker's <b>paper</b> account, so it places real orders with fake money.</p>
+    <div class=code>
+      <div class=hd><span>Prompt 5 · paste into Claude</span><button data-copy=p5>Copy</button></div>
+<pre id=p5>Turn the strategy into a bot that runs unattended on a server.
+
+1. Connect to my broker's PAPER trading API. Read the API keys from environment variables. Never print them, and refuse to run if the account is not a paper account.
+2. Run on a schedule on trading days, work out today's signals, and place the orders.
+3. Never send the same order twice, even if the script is run again by mistake.
+4. After every order and every fill, post a message to my Discord webhook. Read the webhook URL from an environment variable too.
+5. Add every order and fill to a ledger file: time, ticker, side, quantity, expected price, fill price, the difference, and account value.
+6. Add a kill switch. Stop placing orders if a file named KILL exists, if the loss over the last month is worse than [X]%, or if fills land more than [Y]% from the expected price. When it trips, tell me on Discord and keep logging.
+
+Write a README that explains how to start it, stop it and check on it.</pre>
+    </div>
+    <p class=sub2>The four safety pieces</p>
+    <ol class=items>
+      <li><strong>Paper trading first</strong><p>Fake money, real plumbing. This is where you find out whether orders go in on time and fill where the backtest assumed.</p></li>
+      <li><strong>Discord alerts</strong><p>In Discord, open Server Settings, then Integrations, then Webhooks, and create a new webhook for your channel. Copy its URL onto the server yourself.</p></li>
+      <li><strong>A trade ledger</strong><p>One row per order and fill. After a month you compare it with the backtest for the same days. If the two disagree, the ledger tells you where.</p></li>
+      <li class=star><strong>A kill switch</strong><p>One you can pull by hand, and limits that pull it for you. Set the loss limit from your backtest, for example its worst 5% of months, so the bot stops when reality goes outside what you tested.</p></li>
+    </ol>
+    <div class=note><b>Keep your keys out of the chat.</b> Don't paste API keys or the webhook URL into any AI. Have the code read them from environment variables, and type them onto the server yourself. Anyone holding those keys can trade your account.</div>
+    <div class=ok>
+      <div><span><b>Test the kill switch on day one.</b> Create the KILL file and confirm the bot stops and tells you.</span></div>
+      <div><span><b>Run the bot twice in a row</b> and confirm it doesn't double the order.</span></div>
+      <div><span><b>Check the first fills by hand</b> against the prices in your backtest's assumptions.</span></div>
+    </div>
+  </section>
+
+  <section class=topic id=honest>
+    <div class=tnum>Honest notes</div>
+    <h2>Know what you're building.</h2>
+    <div class=ok>
+      <div><span><b>A backtest is not a forecast.</b> It shows what the rules did in the past. Markets change, and a strategy that worked for 27 years can stop.</span></div>
+      <div><span><b>One good month on paper proves nothing.</b> A handful of trades is noise. Use the first month to check the plumbing, and give it three to six months before judging the results.</span></div>
+      <div><span><b>Most ideas fail at step three.</b> That's the system working. Finding out for free is the whole point.</span></div>
+      <div><span><b>Our own bot is on paper too.</b> The numbers on this page are from backtests, not from live profits.</span></div>
+      <div><span><b>Real money is a separate decision.</b> Nothing here tells you to trade live, and a bot can lose money quickly while you're asleep.</span></div>
+    </div>
+  </section>
+
+  <div class=ctaboard>
+    <div class=lbl>Want more like this?</div>
+    <h2>Test it before you trust it.</h2>
+    <p>I build these things, test what they actually do, and show you the steps. Follow for the next one.</p>
+    <div class=actions>
+      <a class=btn-gold href="https://www.instagram.com/cloud9.markets/" target=_blank rel=noopener>Follow @cloud9.markets</a>
+      <a class=btn-line href="free-trading-terminal.html">Free intraday data setup ↗</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Cloud9 Research — MMXXVI</span>
+  <span>Educational only · nothing here is financial advice</span>
+  <div class=disclaimer>Backtest figures are from Cloud9's own tests on SPY and QQQ daily data, March 1999 to November 2026, and are hypothetical. Past results do not predict future results. Cloud9 is not affiliated with Anthropic, OpenAI, Google, Yahoo, Alpaca, Discord, SSRN, Quantpedia or London Strategic Edge. Data plan details checked 28 and 29 November 2026.</div>
+</footer>
+</div>
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-copy')).innerText;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){
+      b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1600);
+    },function(){b.textContent='Select + copy';});
+  });
+});
+</script>
+</body></html>
