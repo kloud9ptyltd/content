@@ -121,7 +121,7 @@
   <div class="step"><span class="n">2</span><div><h3>Connect data + destination</h3><p>Add API credentials and a webhook or messaging endpoint through protected environment variables.</p></div></div>
   <div class="step"><span class="n">3</span><div><h3>Deploy, test and leave it running</h3><p>Validate with a dry run, enable the scheduled service and confirm duplicate protection and retries.</p></div></div>
 
-  <div class="sect">Start with this Codex prompt</div>
+  <div class="sect">Start with this prompt · Codex or Claude Code</div>
   <div class="prompt-wrap">
     <div class="prompt-head"><b>Earnings alert agent</b><span>Starter brief</span></div>
     <div class="prompt" id="starterPrompt">Build an always-on earnings alert job for my NAS.
@@ -135,9 +135,10 @@ It should:
 • archive results, prevent duplicate alerts, retry safely, and keep secrets in environment variables
 
 Before implementation, inspect what can be reused on the NAS and show me the proposed architecture, schedule, data sources, and test plan. Do not expose API keys or webhook secrets.</div>
-    <button class="copy" id="copyPrompt" type="button">Copy prompt for Codex</button>
+    <button class="copy" id="copyPrompt" type="button">Copy prompt</button>
   </div>
 
+  <div class="guard"><b>Codex or Claude:</b> I built mine in Codex. The brief is plain English, so you can paste the same one into Claude Code.</div>
   <div class="guard"><b>Keep it honest:</b> free market-data feeds can be delayed, incomplete or revised. Treat alerts as a fast research aid, verify important releases at the source, and never commit credentials to code.</div>
 
   <section class="cta">
@@ -154,7 +155,7 @@ Before implementation, inspect what can be reused on the NAS and show me the pro
     var prompt=document.getElementById('starterPrompt');
     button.addEventListener('click',function(){
       var text=prompt.textContent.trim();
-      var done=function(){button.textContent='Copied ✓';setTimeout(function(){button.textContent='Copy prompt for Codex'},1600)};
+      var done=function(){button.textContent='Copied ✓';setTimeout(function(){button.textContent='Copy prompt'},1600)};
       if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done);return}
       var area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();done();
     });

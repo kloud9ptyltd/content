@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>5 Skills = Top 1% Trader by 2027, Part 3 · Cloud9</title>
+<meta name="description" content="Part 3: chart reading, politician trades, earnings, indicators and backtesting. For each skill, a free learn video and a free guide to build it with Claude.">
+<meta property="og:title" content="5 Skills = Top 1% Trader by 2027, Part 3">
+<meta property="og:description" content="Chart reading, politician trades, earnings, indicators and backtesting: learn it with a free video, then build it with a free guide and a copy-paste prompt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cloud9-luxe.css">
+<style>
+main{max-width:1220px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 60px;width:100%;box-sizing:border-box;min-width:0}
+.topic{margin-top:64px;padding-top:40px;border-top:1px solid var(--gold-faint)}
+.topic:first-of-type{margin-top:48px}
+.tnum{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.topic h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0 0 16px;text-wrap:pretty}
+.capt{margin-top:14px;font-size:12px;letter-spacing:.04em;color:var(--dim);max-width:780px;line-height:1.6}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.item{display:flex;flex-direction:column;gap:8px;border:1px solid var(--gold-faint);background:rgba(200,162,78,.03);padding:20px 18px;min-width:0;text-decoration:none;color:var(--ink)}
+.item:hover{border-color:var(--gold-dim);background:rgba(200,162,78,.06)}
+.item .lbl{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.item strong{font-family:'Playfair Display',serif;font-weight:500;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.item .desc{font-size:13.5px;font-weight:300;line-height:1.6;color:var(--dim2)}
+.item .desc b{color:var(--gold-hi);font-weight:500}
+.item .desc i{color:var(--gold-hi);font-style:normal}
+.item .go{margin-top:auto;padding-top:6px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-hi)}
+.item.build{background:rgba(200,162,78,.06);border-color:var(--gold-dim)}
+.ctaboard{margin:64px auto 0;max-width:760px;border:1px solid var(--gold-faint);background:rgba(200,162,78,.05);padding:44px 38px;text-align:center}
+.ctaboard .lbl{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+.ctaboard h2{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(24px,3vw,32px);margin:0 0 16px;color:var(--gold-hi)}
+.ctaboard p{font-size:14.5px;font-weight:300;line-height:1.7;color:var(--dim2);margin:0 auto 10px;max-width:560px}
+.ctaboard .actions{margin-top:24px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.ctaboard .btn-gold,.ctaboard .btn-line{display:inline-block;text-decoration:none}
+.disclaimer{flex-basis:100%;margin-top:14px;font-size:10.5px;letter-spacing:.04em;text-transform:none;color:#6b6255;line-height:1.6}
+
+.howto{margin:8px auto 0;max-width:900px;border:1px solid var(--gold-faint);background:rgba(200,162,78,.04);padding:28px 30px}
+.howto h3,.task h3{font-family:'Playfair Display',serif;font-weight:500;font-size:22px;margin:0 0 12px;color:var(--gold-hi)}
+.howto ol,.task ol{margin:0;padding-left:22px;font-size:14.5px;font-weight:300;line-height:1.75;color:var(--dim2)}
+.howto li b,.task li b{color:var(--ink);font-weight:500}
+.howto .note{margin-top:12px;font-size:13.5px;font-weight:300;color:var(--dim2);line-height:1.6}
+.task{margin-top:16px;border:1px solid var(--gold-dim);background:rgba(200,162,78,.05);padding:26px 26px 22px}
+.task .meta{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.task .goal{font-size:15px;font-weight:300;line-height:1.7;color:var(--ink);margin:0 0 14px}
+.prompt{position:relative;margin-top:16px;border:1px solid var(--gold-faint);background:rgba(0,0,0,.35)}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--gold-faint);font:500 11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.prompt button{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:#0b0a08;border:0;padding:7px 12px;cursor:pointer}
+.prompt pre{margin:0;padding:16px;white-space:pre-wrap;word-break:break-word;font:400 13px/1.65 'JetBrains Mono',monospace;color:var(--ink)}
+.done{margin-top:14px;font-size:14px;font-weight:300;line-height:1.6;color:var(--dim2)}
+.done b{color:var(--gold-hi);font-weight:500}
+@media (max-width:860px){.task,.howto{padding:22px 18px}.items{grid-template-columns:1fr}.ctaboard{padding:34px 22px}}
+</style>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d81a64cce134c9e9eba25f3776bc7e0"}'></script>
+</head>
+<body>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+<nav>
+  <div class=brand>
+    <img class=logo src="cloud9-logo-gold.png" alt="" onerror="this.style.display='none'">
+    <div class=wm>Cloud9 <b>Research</b></div>
+    <div class=tag><span class=hh>Top 1% Trader · Part 3</span></div>
+  </div>
+  <div class=right>
+    <a class=ig href="https://www.instagram.com/cloud9.markets/" target=_blank rel=noopener>@cloud9.markets ↗</a>
+  </div>
+</nav>
+
+<header class=hero>
+<div class=eyebrow>From the reel · Free list</div>
+<h1>5 Skills =<br><span class=free>Top 1% Trader by 2027.</span></h1>
+<div class=eyebrow style="margin-top:14px">Part 3 · Learn it, then build it</div>
+<p class=sub>Every link from the reel. For each skill: a free video to learn it, then a free guide on this site to build something with it using Claude. I added a copy-paste prompt and a "done when" check to each one.</p>
+</header>
+<main>
+
+<section class=howto>
+  <h3>How to use this page</h3>
+  <ol>
+    <li><b>Watch the Learn video</b> for a skill. Just watch, no notes needed.</li>
+    <li><b>Open the Build guide</b> under it. Each guide is a free page on this site that shows you how to build one thing with Claude.</li>
+    <li><b>Paste the prompt</b> into Claude and let it walk you through the build.</li>
+    <li><b>Check the "done when" line.</b> If you can tick it, move to the next skill.</li>
+    <li><b>Education only.</b> Nothing here is a signal. Test with past data or fake money, never real money.</li>
+  </ol>
+  <p class=note>Read this first: three of the builds (1, 4 and 5) need the same one-time setup. You install TradingView Desktop (the app, not the website), Claude Code and Node.js 18 or newer, then connect them with a free open-source bridge. The setup guide in Build 1 takes you through it. The free TradingView plan allows 2 indicators per chart. Build 2 needs Claude Code and a free skill pack. Claude Code needs a paid Claude plan. Build 3 works in Codex or Claude Code. Haven't seen the earlier parts? <a href="algo-trader.html" style="color:var(--gold-hi)">Part 1</a> and <a href="algo-trader-2.html" style="color:var(--gold-hi)">Part 2</a> are on this site too.</p>
+</section>
+
+<section class=topic id=s1>
+  <div class=tnum>01 · Skill</div>
+  <h2>Chart reading</h2>
+  <p class=goal style="max-width:780px;font-weight:300;line-height:1.7;color:var(--dim2)">Chart reading means looking at price candles and spotting the trend, the swings and the levels where price has turned before. Every entry and exit starts on a chart, so a trader needs this first.</p>
+  <div class=items>
+    <a class="item learn" href="https://www.youtube.com/watch?v=8i6n5z9OXzM" target=_blank rel=noopener><span class=lbl>Learn</span><strong>How To Read Stock Charts Like A PRO Investor (Beginner Guide)</strong><span class=desc>Joyee Yang · 11m</span><span class=go>Watch free on YouTube ↗</span></a>
+    <a class="item build" href="claude-tradingview-setup.html" target=_blank rel=noopener><span class=lbl>Build</span><strong>Build a chart reader</strong><span class=desc>A free guide that connects Claude Code to your TradingView Desktop app. Claude can then switch symbols, read candles and indicators, and scan your watchlist for the strongest-looking chart.</span><span class=desc><i>Needs TradingView Desktop, Claude Code and Node.js 18+. TradingView must be launched in debug mode every time. Allow about 5 minutes for setup.</i></span><span class=go>Open the free guide ↗</span></a>
+  </div>
+  <div class=task>
+    <div class=meta>Build · about 30 minutes after setup</div>
+    <h3>Your build</h3>
+    <p class=goal>Set up the bridge, then have Claude scan your watchlist and explain which chart looks strongest and why. Read its reasons against the chart yourself.</p>
+    <div class=prompt><div class=ph><span>Copy into Claude Code</span><button type=button onclick="cp(this)">Copy</button></div><pre>Use tv_health_check to verify TradingView is connected.
+
+Go through my watchlist and give me the best chart to trade right now.</pre></div>
+    <p class=done><b>You're done when:</b> Claude opens a chart from your watchlist and you can point to the trend and one support or resistance level it used, on the chart itself.</p>
+  </div>
+</section>
+
+<section class=topic id=s2>
+  <div class=tnum>02 · Skill</div>
+  <h2>Politician trades</h2>
+  <p class=goal style="max-width:780px;font-weight:300;line-height:1.7;color:var(--dim2)">Some elected officials must publish the stock trades they make. These filings are public but hard to read. The skill is knowing what they show, and what they don't, such as delays and broad amount ranges.</p>
+  <div class=items>
+    <a class="item learn" href="https://www.youtube.com/watch?v=oDroD_hAc-w" target=_blank rel=noopener><span class=lbl>Learn</span><strong>Does It Pay to Copy Congress' Stock Trades?</strong><span class=desc>Morningstar · 12m</span><span class=go>Watch free on YouTube ↗</span></a>
+    <a class="item build" href="trader-skill.html#pelosi" target=_blank rel=noopener><span class=lbl>Build</span><strong>Build a trade tracker</strong><span class=desc>A free guide to a Claude skill that reads the stock trades members of Congress disclose. It turns each filing into clean rows (ticker, buy or sell, date, amount range) and alerts you once per new filing. It works for any House member.</span><span class=desc><i>Needs Claude Code, which needs a paid Claude plan, plus Python 3.8 or newer. The skill pack itself is free and open source. Trades can be filed up to 45 days after they happen, and amounts are ranges.</i></span><span class=go>Open the free guide ↗</span></a>
+  </div>
+  <div class=task>
+    <div class=meta>Build · about 30 minutes</div>
+    <h3>Your build</h3>
+    <p class=goal>Install the skill pack with the guide, then ask Claude for one member's trades this year and set a morning check. Want to see a finished tracker first? <a href="nancy-pelosi-tracker.html" style="color:var(--gold-hi)">Here is one I made</a>.</p>
+    <div class=prompt><div class=ph><span>Copy into Claude Code</span><button type=button onclick="cp(this)">Copy</button></div><pre>Show me Nancy Pelosi's stock disclosures this year.
+
+Check for new Pelosi filings every morning and tell me when one posts.</pre></div>
+    <p class=done><b>You're done when:</b> you have a table of real disclosed trades with ticker, buy or sell, date and amount range, and you can say why the data arrives late.</p>
+  </div>
+</section>
+
+<section class=topic id=s3>
+  <div class=tnum>03 · Skill</div>
+  <h2>Earnings</h2>
+  <p class=goal style="max-width:780px;font-weight:300;line-height:1.7;color:var(--dim2)">An earnings report is a company's results for the quarter. A trader needs to know what is reported, what the forecast was, and how price reacts, because prices often move a lot around these days.</p>
+  <div class=items>
+    <a class="item learn" href="https://www.youtube.com/watch?v=faTVPuVl5Ew" target=_blank rel=noopener><span class=lbl>Learn</span><strong>How to read an earnings report like a pro</strong><span class=desc>MarketWatch · 6m</span><span class=go>Watch free on YouTube ↗</span></a>
+    <a class="item build" href="earnings-alert-agent.html" target=_blank rel=noopener><span class=lbl>Build</span><strong>Build an earnings alert</strong><span class=desc>A guide to an always-on job that reads an earnings calendar, picks the reporters that matter, and sends an alert with actual versus forecast and a first price reaction. Alerts go to Discord, Telegram or WhatsApp.</span><span class=desc><i>I built mine in Codex. The same brief works as a starting point in Claude Code. It needs a market-data source such as Finnhub or Yahoo Finance, a webhook or messaging endpoint, and a machine that stays on. Free data can be delayed or incomplete.</i></span><span class=go>Open the free guide ↗</span></a>
+  </div>
+  <div class=task>
+    <div class=meta>Build · a few hours</div>
+    <h3>Your build</h3>
+    <p class=goal>Start with a plan before any code. Ask for the design first, then decide if you want to run it.</p>
+    <div class=prompt><div class=ph><span>Copy into Claude Code or Codex</span><button type=button onclick="cp(this)">Copy</button></div><pre>I'm a beginner. Help me build an earnings alert job. Before writing any code, show me the plan.
+
+It should:
+- read today's earnings calendar from a reputable finance data source
+- pick the few companies most people care about, and make a short daily preview
+- when results come out, compare actual EPS and revenue with the forecast and say beat, miss or in line
+- show the first price move
+- send the alert to Discord, Telegram or WhatsApp (ask me which)
+- avoid duplicate alerts, retry safely, and keep API keys and webhooks in environment variables
+
+Show me the architecture, schedule, data sources and a test plan first. Never print my keys.</pre></div>
+    <p class=done><b>You're done when:</b> one test alert reaches your chat app with the company, actual versus forecast, and a beat, miss or in-line label, and you have checked the numbers at the company's own release.</p>
+  </div>
+</section>
+
+<section class=topic id=s4>
+  <div class=tnum>04 · Skill</div>
+  <h2>Indicators</h2>
+  <p class=goal style="max-width:780px;font-weight:300;line-height:1.7;color:var(--dim2)">Indicators are lines and gauges drawn from price, like moving averages and RSI. A trader needs to know what each one measures, so the chart stays readable and not crowded.</p>
+  <div class=items>
+    <a class="item learn" href="https://www.youtube.com/watch?v=73I2ZMwLHTQ" target=_blank rel=noopener><span class=lbl>Learn</span><strong>Best 3 Indicators to Use For Day Trading (2026)</strong><span class=desc>Trade with Pat · 13m</span><span class=go>Watch free on YouTube ↗</span></a>
+    <a class="item build" href="claude-pine-indicators.html" target=_blank rel=noopener><span class=lbl>Build</span><strong>Build your own indicator</strong><span class=desc>A guide to having Claude write one Pine Script indicator that packs EMA 20/50/200, Bollinger Bands, VWAP, RSI, Stochastic and MFI together. The free TradingView plan counts scripts, so this uses one of your 2 slots.</span><span class=desc><i>Needs the same TradingView Desktop and Claude Code bridge as Build 1. Do that setup first. The page also says that more indicators do not mean more edge.</i></span><span class=go>Open the free guide ↗</span></a>
+  </div>
+  <div class=task>
+    <div class=meta>Build · about 30 minutes</div>
+    <h3>Your build</h3>
+    <p class=goal>Build the combined indicator, then switch each part on and off and say what it measures.</p>
+    <div class=prompt><div class=ph><span>Copy into Claude Code</span><button type=button onclick="cp(this)">Copy</button></div><pre>Write ONE Pine v6 indicator that packs EMA 20/50/200, Bollinger Bands and VWAP onto the price chart using force_overlay, plus RSI, Stochastic and MFI in a 0–100 sub-pane. Compile it and add it to my BTC chart.</pre></div>
+    <p class=done><b>You're done when:</b> one indicator shows on your chart with the lines on price and the three gauges in a pane below, and you can say in one sentence what each of the six measures.</p>
+  </div>
+</section>
+
+<section class=topic id=s5>
+  <div class=tnum>05 · Skill</div>
+  <h2>Backtesting</h2>
+  <p class=goal style="max-width:780px;font-weight:300;line-height:1.7;color:var(--dim2)">Backtesting means running a set of trading rules on past data to see how they would have done. A trader needs it to check an idea before trusting it, and to see how it fails.</p>
+  <div class=items>
+    <a class="item learn" href="https://www.youtube.com/watch?v=IqR17Bwa8aY" target=_blank rel=noopener><span class=lbl>Learn</span><strong>How to Backtest a Trading Strategy in 2026 (Step-by-Step Guide)</strong><span class=desc>Trade With Jem · 16m</span><span class=go>Watch free on YouTube ↗</span></a>
+    <a class="item build" href="claude-tv-backtest.html" target=_blank rel=noopener><span class=lbl>Build</span><strong>Build a backtester</strong><span class=desc>A guide where you describe trading rules in plain English and Claude Code writes the Pine strategy, runs TradingView's Strategy Tester with fees, and reads back net profit, drawdown, profit factor and the trade list. It also has an audit prompt that makes Claude attack its own result.</span><span class=desc><i>Needs the same TradingView Desktop and Claude Code bridge as Build 1. The guide says a backtest is hypothetical and proves nothing alone.</i></span><span class=go>Open the free guide ↗</span></a>
+  </div>
+  <div class=task>
+    <div class=meta>Build · about 1 hour</div>
+    <h3>Your build</h3>
+    <p class=goal>Run the guide's master prompt as written first. Then change the rules to your own idea and run the audit prompt from the guide.</p>
+    <div class=prompt><div class=ph><span>Copy into Claude Code</span><button type=button onclick="cp(this)">Copy</button></div><pre>Backtest this strategy in TradingView using the tradingview MCP tools:
+MARKET: BINANCE:BTCUSDT.P   TIMEFRAME: 4h
+RULES
+- Go LONG when the close breaks above the highest high of the
+  previous 80 bars AND the close is above the 600-bar EMA.
+- Go SHORT when the close breaks below the lowest low of the
+  previous 80 bars AND the close is below the 600-bar EMA.
+- EXIT a long when the close drops below the lowest low of the
+  previous 40 bars; mirror for shorts.
+- Also protect every trade with a stop at 3.5 × ATR(20) from entry.
+REALISM (keep these)
+- Pine Script v6 strategy(), initial_capital = 10000,
+  95% of equity per position, commission 0.045% per side.
+- Signals evaluate on CLOSED bars only and fill at the NEXT bar
+  open — no lookahead, no intrabar magic.
+DO
+1. Write the strategy, open the Pine editor, compile it, and add
+   it to the chart on that symbol + timeframe.
+2. Open the Strategy Tester.
+3. Report back: net profit %, max drawdown, profit factor,
+   win rate, total trades, average trade, and the 3 biggest
+   winners and losers with dates.
+4. Screenshot the Strategy Tester panel.
+If anything errors (compile error, panel not found, old TV
+instance running), debug it yourself and continue.</pre></div>
+    <p class=done><b>You're done when:</b> the Strategy Tester shows results for your rules with fees on, you can read the net profit, max drawdown and trade count, and you have asked Claude to argue against the result.</p>
+  </div>
+</section>
+
+<div class=ctaboard>
+  <div class=lbl>Keep going</div>
+  <h2>Missed Part 1 or Part 2?</h2>
+  <p>Same list format: five skills, a free learn video for each, and a way to practice or build it.</p>
+  <div class=actions>
+    <a class=btn-gold href="algo-trader.html" target=_blank rel=noopener>Open Part 1</a>
+    <a class=btn-line href="algo-trader-2.html" target=_blank rel=noopener>Open Part 2</a>
+    <a class=btn-line href="https://cloud9markets.com/quant.html" target=_blank rel=noopener>Quant hub</a>
+    <a class=btn-line href="https://www.instagram.com/cloud9.markets/" target=_blank rel=noopener>Follow @cloud9.markets</a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <span>Cloud9 Research — MMXXVI</span>
+  <span>Educational only · nothing here is financial advice</span>
+  <div class=disclaimer>For education only, not financial advice. Trading bots can lose money, so paper trade first. Everything linked here is free. Cloud9 is not affiliated with any creator, company or project named.</div>
+</footer>
+</div>
+<script>
+function cp(b){const t=b.closest('.prompt').querySelector('pre').innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)})}
+</script>
+</body></html>
