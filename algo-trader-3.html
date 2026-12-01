@@ -83,7 +83,7 @@ main{max-width:1220px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 60px;width:10
     <li><b>Check the "done when" line.</b> If you can tick it, move to the next skill.</li>
     <li><b>Education only.</b> Nothing here is a signal. Test with past data or fake money, never real money.</li>
   </ol>
-  <p class=note>Read this first: three of the builds (1, 4 and 5) need the same one-time setup. You install TradingView Desktop (the app, not the website), Claude Code and Node.js 18 or newer, then connect them with a free open-source bridge. The setup guide in Build 1 takes you through it. The free TradingView plan allows 2 indicators per chart. Build 2 needs Claude Code and a free skill pack. Claude Code needs a paid Claude plan. Build 3 works in Codex or Claude Code. Haven't seen the earlier parts? <a href="algo-trader.html" style="color:var(--gold-hi)">Part 1</a> and <a href="algo-trader-2.html" style="color:var(--gold-hi)">Part 2</a> are on this site too.</p>
+  <p class=note>Read this first: three of the builds (1, 2 and 5) need the same one-time setup. You install TradingView Desktop (the app, not the website), Claude Code and Node.js 18 or newer, then connect them with a free open-source bridge. The setup guide in Build 1 takes you through it. The free TradingView plan allows 2 indicators per chart. Build 3 needs Claude Code and a free skill pack. Claude Code needs a paid Claude plan. Build 4 works in Codex or Claude Code. Haven't seen the earlier parts? <a href="algo-trader.html" style="color:var(--gold-hi)">Part 1</a> and <a href="algo-trader-2.html" style="color:var(--gold-hi)">Part 2</a> are on this site too.</p>
 </section>
 
 <section class=topic id=s1>
@@ -107,6 +107,23 @@ Go through my watchlist and give me the best chart to trade right now.</pre></di
 
 <section class=topic id=s2>
   <div class=tnum>02 · Skill</div>
+  <h2>Indicators</h2>
+  <p class=goal style="max-width:780px;font-weight:300;line-height:1.7;color:var(--dim2)">Indicators are lines and gauges drawn from price, like moving averages and RSI. A trader needs to know what each one measures, so the chart stays readable and not crowded.</p>
+  <div class=items>
+    <a class="item learn" href="https://www.youtube.com/watch?v=73I2ZMwLHTQ" target=_blank rel=noopener><span class=lbl>Learn</span><strong>Best 3 Indicators to Use For Day Trading (2026)</strong><span class=desc>Trade with Pat · 13m</span><span class=go>Watch free on YouTube ↗</span></a>
+    <a class="item build" href="claude-pine-indicators.html" target=_blank rel=noopener><span class=lbl>Build</span><strong>Build your own indicator</strong><span class=desc>A guide to having Claude write one Pine Script indicator that packs EMA 20/50/200, Bollinger Bands, VWAP, RSI, Stochastic and MFI together. The free TradingView plan counts scripts, so this uses one of your 2 slots.</span><span class=desc><i>Needs the same TradingView Desktop and Claude Code bridge as Build 1. Do that setup first. The page also says that more indicators do not mean more edge.</i></span><span class=go>Open the free guide ↗</span></a>
+  </div>
+  <div class=task>
+    <div class=meta>Build · about 30 minutes</div>
+    <h3>Your build</h3>
+    <p class=goal>Build the combined indicator, then switch each part on and off and say what it measures.</p>
+    <div class=prompt><div class=ph><span>Copy into Claude Code</span><button type=button onclick="cp(this)">Copy</button></div><pre>Write ONE Pine v6 indicator that packs EMA 20/50/200, Bollinger Bands and VWAP onto the price chart using force_overlay, plus RSI, Stochastic and MFI in a 0–100 sub-pane. Compile it and add it to my BTC chart.</pre></div>
+    <p class=done><b>You're done when:</b> one indicator shows on your chart with the lines on price and the three gauges in a pane below, and you can say in one sentence what each of the six measures.</p>
+  </div>
+</section>
+
+<section class=topic id=s3>
+  <div class=tnum>03 · Skill</div>
   <h2>Politician trades</h2>
   <p class=goal style="max-width:780px;font-weight:300;line-height:1.7;color:var(--dim2)">Some elected officials must publish the stock trades they make. These filings are public but hard to read. The skill is knowing what they show, and what they don't, such as delays and broad amount ranges.</p>
   <div class=items>
@@ -124,8 +141,8 @@ Check for new Pelosi filings every morning and tell me when one posts.</pre></di
   </div>
 </section>
 
-<section class=topic id=s3>
-  <div class=tnum>03 · Skill</div>
+<section class=topic id=s4>
+  <div class=tnum>04 · Skill</div>
   <h2>Earnings</h2>
   <p class=goal style="max-width:780px;font-weight:300;line-height:1.7;color:var(--dim2)">An earnings report is a company's results for the quarter. A trader needs to know what is reported, what the forecast was, and how price reacts, because prices often move a lot around these days.</p>
   <div class=items>
@@ -148,23 +165,6 @@ It should:
 
 Show me the architecture, schedule, data sources and a test plan first. Never print my keys.</pre></div>
     <p class=done><b>You're done when:</b> one test alert reaches your chat app with the company, actual versus forecast, and a beat, miss or in-line label, and you have checked the numbers at the company's own release.</p>
-  </div>
-</section>
-
-<section class=topic id=s4>
-  <div class=tnum>04 · Skill</div>
-  <h2>Indicators</h2>
-  <p class=goal style="max-width:780px;font-weight:300;line-height:1.7;color:var(--dim2)">Indicators are lines and gauges drawn from price, like moving averages and RSI. A trader needs to know what each one measures, so the chart stays readable and not crowded.</p>
-  <div class=items>
-    <a class="item learn" href="https://www.youtube.com/watch?v=73I2ZMwLHTQ" target=_blank rel=noopener><span class=lbl>Learn</span><strong>Best 3 Indicators to Use For Day Trading (2026)</strong><span class=desc>Trade with Pat · 13m</span><span class=go>Watch free on YouTube ↗</span></a>
-    <a class="item build" href="claude-pine-indicators.html" target=_blank rel=noopener><span class=lbl>Build</span><strong>Build your own indicator</strong><span class=desc>A guide to having Claude write one Pine Script indicator that packs EMA 20/50/200, Bollinger Bands, VWAP, RSI, Stochastic and MFI together. The free TradingView plan counts scripts, so this uses one of your 2 slots.</span><span class=desc><i>Needs the same TradingView Desktop and Claude Code bridge as Build 1. Do that setup first. The page also says that more indicators do not mean more edge.</i></span><span class=go>Open the free guide ↗</span></a>
-  </div>
-  <div class=task>
-    <div class=meta>Build · about 30 minutes</div>
-    <h3>Your build</h3>
-    <p class=goal>Build the combined indicator, then switch each part on and off and say what it measures.</p>
-    <div class=prompt><div class=ph><span>Copy into Claude Code</span><button type=button onclick="cp(this)">Copy</button></div><pre>Write ONE Pine v6 indicator that packs EMA 20/50/200, Bollinger Bands and VWAP onto the price chart using force_overlay, plus RSI, Stochastic and MFI in a 0–100 sub-pane. Compile it and add it to my BTC chart.</pre></div>
-    <p class=done><b>You're done when:</b> one indicator shows on your chart with the lines on price and the three gauges in a pane below, and you can say in one sentence what each of the six measures.</p>
   </div>
 </section>
 
